@@ -2466,10 +2466,11 @@ def add_erspan(session_name, src_ip, dst_ip, dscp, ttl, gre_type, queue, policer
             "ttl": ttl
             }
 
-    supported_gre_type = "8939"
-    if gre_type and gre_type != supported_gre_type:
-        click.echo("Error: Unsupported gre type {}, supported gre type is {}".format(gre_type, supported_gre_type))
-        return
+    supported_gre_type = 8939
+    if gre_type:
+        if type(gre_type) is not int or gre_type != supported_gre_type:
+            click.echo("Error: Unsupported gre type {}, supported gre type is {}".format(gre_type, supported_gre_type))
+            return
     session_info['gre_type'] = supported_gre_type
 
     session_info = gather_session_info(session_info, policer, queue, src_port, direction)
