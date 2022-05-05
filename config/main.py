@@ -2405,10 +2405,11 @@ def mirror_session():
 @click.argument('ttl', metavar='<ttl>', type=TTL_RANGE, required=True)
 @click.argument('gre_type', metavar='[gre_type]', callback=validate_gre_type, required=False)
 @click.argument('queue', metavar='[queue]', type=QUEUE_RANGE, required=False)
+@click.option("-t", "--truncate", is_flag=True, help="Truncate mirrored packets")
 @click.option('--policer')
-def add(session_name, src_ip, dst_ip, dscp, ttl, gre_type, queue, policer):
+def add(session_name, src_ip, dst_ip, dscp, ttl, gre_type, queue, policer, truncate):
     """ Add ERSPAN mirror session.(Legacy support) """
-    add_erspan(session_name, src_ip, dst_ip, dscp, ttl, gre_type, queue, policer)
+    add_erspan(session_name, src_ip, dst_ip, dscp, ttl, gre_type, queue, policer, None, None, truncate)
 
 @mirror_session.group(cls=clicommon.AbbreviationGroup, name='erspan')
 @click.pass_context
@@ -2431,10 +2432,11 @@ def erspan(ctx):
 @click.argument('queue', metavar='[queue]', type=QUEUE_RANGE, required=False)
 @click.argument('src_port', metavar='[src_port]', required=False)
 @click.argument('direction', metavar='[direction]', required=False)
+@click.option("-t", "--truncate", is_flag=True, help="Truncate mirrored packets")
 @click.option('--policer')
-def add(session_name, src_ip, dst_ip, dscp, ttl, gre_type, queue, policer, src_port, direction):
+def add(session_name, src_ip, dst_ip, dscp, ttl, gre_type, queue, policer, src_port, direction, truncate):
     """ Add ERSPAN mirror session """
-    add_erspan(session_name, src_ip, dst_ip, dscp, ttl, gre_type, queue, policer, src_port, direction)
+    add_erspan(session_name, src_ip, dst_ip, dscp, ttl, gre_type, queue, policer, src_port, direction, truncate)
 
 def gather_session_info(session_info, policer, queue, src_port, direction):
     if policer:
@@ -2457,13 +2459,14 @@ def gather_session_info(session_info, policer, queue, src_port, direction):
 
     return session_info
 
-def add_erspan(session_name, src_ip, dst_ip, dscp, ttl, gre_type, queue, policer, src_port=None, direction=None):
+def add_erspan(session_name, src_ip, dst_ip, dscp, ttl, gre_type, queue, policer, src_port=None, direction=None, truncate=None):
     session_info = {
             "type" : "ERSPAN",
             "src_ip": src_ip,
             "dst_ip": dst_ip,
             "dscp": dscp,
-            "ttl": ttl
+            "ttl": ttl,
+            "truncate": str(truncate).lower()
             }
 
     supported_gre_type = 8939
@@ -2516,12 +2519,13 @@ def span(ctx):
 @click.argument('src_port', metavar='[src_port]', required=False)
 @click.argument('direction', metavar='[direction]', required=False)
 @click.argument('queue', metavar='[queue]', type=QUEUE_RANGE, required=False)
+@click.option("-t", "--truncate", is_flag=True, help="Truncate mirrored packets")
 @click.option('--policer')
-def add(session_name, dst_port, src_port, direction, queue, policer):
+def add(session_name, dst_port, src_port, direction, queue, policer, truncate):
     """ Add SPAN mirror session """
-    add_span(session_name, dst_port, src_port, direction, queue, policer)
+    add_span(session_name, dst_port, src_port, direction, queue, policer, truncate)
 
-def add_span(session_name, dst_port, src_port, direction, queue, policer):
+def add_span(session_name, dst_port, src_port, direction, queue, policer, truncate):
     if clicommon.get_interface_naming_mode() == "alias":
         dst_port = interface_alias_to_name(None, dst_port)
         if dst_port is None:
@@ -2531,6 +2535,7 @@ def add_span(session_name, dst_port, src_port, direction, queue, policer):
     session_info = {
             "type" : "SPAN",
             "dst_port": dst_port,
+            "truncate": str(truncate).lower()
             }
 
     session_info = gather_session_info(session_info, policer, queue, src_port, direction)

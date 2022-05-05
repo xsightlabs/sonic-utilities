@@ -22,13 +22,13 @@ class TestShowMirror(object):
         }
         expected_output = """\
 ERSPAN Sessions
-Name              Status    SRC IP    DST IP    GRE    DSCP    TTL    Queue    Policer    Monitor Port    SRC Port               Direction
-----------------  --------  --------  --------  -----  ------  -----  -------  ---------  --------------  ---------------------  -----------
+Name              Status    SRC IP    DST IP    GRE    DSCP    TTL    Queue    Policer    Monitor Port    SRC Port               Direction    Truncate
+----------------  --------  --------  --------  -----  ------  -----  -------  ---------  --------------  ---------------------  -----------  ----------
 test_session_db1  active                                                                                   Ethernet40,Ethernet48  rx
 
 SPAN Sessions
-Name       Status    DST Port    SRC Port    Direction    Queue    Policer
----------  --------  ----------  ----------  -----------  -------  ---------
+Name       Status    DST Port    SRC Port    Direction    Queue    Policer    Truncate
+---------  --------  ----------  ----------  -----------  -------  ---------  ----------
 session1   active     Ethernet30  Ethernet40  both
 session2   active     Ethernet7   Ethernet8   both
 session11  active     Ethernet9   Ethernet10  rx
