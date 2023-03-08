@@ -71,7 +71,7 @@ function stop_sonic_services()
         systemctl stop mux
     fi
 
-    if [[ x"$ASIC_TYPE" != x"mellanox" ]]; then
+    if [[ x"$ASIC_TYPE" != x"mellanox" ]] && [[ x"$ASIC_TYPE" != x"xsight" ]]; then
         ASIC_CONF=${DEVPATH}/$PLATFORM/asic.conf
         if [ -f "$ASIC_CONF" ]; then
             source $ASIC_CONF
