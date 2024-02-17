@@ -183,7 +183,7 @@ def test_mirror_session_erspan_add_invalid_yang_validation():
     runner = CliRunner()
     result = runner.invoke(
             config.config.commands["mirror_session"].commands["erspan"].commands["add"],
-            ["test_session", "100.1.1.1", "2.2.2.2", "8", "63", "10", "100"])
+            ["test_session", "100.1.1.1", "2.2.2.2", "8", "63", "8939", "100"])
     print(result.output)
     assert "Invalid ConfigDB. Error" in result.output
 
@@ -197,7 +197,7 @@ def test_mirror_session_erspan_add_multi_asic_invalid_yang_validation(mock_db_co
     runner = CliRunner()
     result = runner.invoke(
             config.config.commands["mirror_session"].commands["erspan"].commands["add"],
-            ["test_session", "100.1.1.1", "2.2.2.2", "8", "63", "10", "100"])
+            ["test_session", "100.1.1.1", "2.2.2.2", "8", "63", "8939", "100"])
     print(result.output)
     assert "Invalid ConfigDB. Error" in result.output
 
