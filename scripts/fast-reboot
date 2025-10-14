@@ -1,5 +1,6 @@
 #!/bin/bash -e
 
+ONIE_MACHINE=`sed -n -e 's/^.*onie_machine=//p' /host/machine.conf`
 REBOOT_USER=$(logname)
 REBOOT_TIME=$(date)
 REBOOT_CAUSE_FILE="/host/reboot-cause/reboot-cause.txt"
@@ -918,9 +919,11 @@ if [[ -x ${DEVPATH}/${PLATFORM}/${PLATFORM_FWUTIL_AU_REBOOT_HANDLE} ]]; then
 fi
 
 # Enable Watchdog Timer
-if [ -x ${WATCHDOG_UTIL} ]; then
-    debug "Enabling Watchdog before ${REBOOT_TYPE}"
-    ${WATCHDOG_UTIL} arm
+if [[ ${ONIE_MACHINE,,} != *"kvm"* ]]; then
+    if [ -x ${WATCHDOG_UTIL} ]; then
+        debug "Enabling Watchdog before ${REBOOT_TYPE}"
+        ${WATCHDOG_UTIL} arm
+    fi
 fi
 
 # Run platform specific reboot plugin

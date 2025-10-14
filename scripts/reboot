@@ -4,7 +4,7 @@ declare -r EXIT_SUCCESS=0
 declare -r EXIT_ERROR=1
 declare -r WATCHDOG_UTIL="/usr/local/bin/watchdogutil"
 declare -r PRE_REBOOT_HOOK="pre_reboot_hook"
-
+ONIE_MACHINE=`sed -n -e 's/^.*onie_machine=//p' /host/machine.conf`
 DEVPATH="/usr/share/sonic/device"
 PLAT_REBOOT="platform_reboot"
 PLATFORM_UPDATE_REBOOT_CAUSE="platform_update_reboot_cause"
@@ -283,9 +283,11 @@ if [ -x ${DEVPATH}/${PLATFORM}/${PRE_REBOOT_HOOK} ]; then
     fi
 fi
 
-if [ -x ${WATCHDOG_UTIL} ]; then
-    debug "Enabling the Watchdog before reboot"
-    ${WATCHDOG_UTIL} arm
+if [[ ${ONIE_MACHINE,,} != *"kvm"* ]]; then
+    if [ -x ${WATCHDOG_UTIL} ]; then
+        debug "Enabling the Watchdog before reboot"
+        ${WATCHDOG_UTIL} arm
+    fi
 fi
 
 if [ -x ${DEVPATH}/${PLATFORM}/${PLAT_REBOOT} ]; then
